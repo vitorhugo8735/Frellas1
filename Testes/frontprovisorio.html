@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cadastro Simples</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { font-family: system-ui, Arial, sans-serif; }
+    body { margin: 24px; }
+    h1 { margin: 0 0 12px; font-size: 20px; }
+    form { max-width: 800px; display: grid; gap: 16px; }
+    fieldset { border: 1px solid #ccc; padding: 12px; border-radius: 8px; }
+    legend { padding: 0 6px; color: #333; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { font-size: 14px; display: block; margin-bottom: 4px; color: #222; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+    .checkboxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 12px; }
+    .check { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+    .actions { display: flex; gap: 12px; }
+    button { padding: 10px 14px; border: 1px solid #444; background: #fff; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #f3f3f3; }
+    .outputs { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 800px; margin-top: 8px; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row button { padding: 6px 10px; font-size: 12px; }
+    pre { margin: 8px 0 0; overflow: auto; background: #fafafa; padding: 8px; border-radius: 6px; }
+    small { color: #666; }
+    .disponibilidade-group {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 8px 16px;
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+    .disponibilidade-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      padding: 2px 0;
+    }
+    .tipo-usuario-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 8px 16px;
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+    .tipo-usuario-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      padding: 2px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cadastro Simples</h1>
+
+  <form id="formCadastro">
+    <fieldset>
+      <legend>Dados Pessoais</legend>
+      <div class="grid">
+        <div>
+          <label for="nome">Nome *</label>
+          <input id="nome" name="nome" type="text" required />
+        </div>
+        <div>
+          <label for="telefone">Telefone *</label>
+          <input id="telefone" name="telefone" type="text" required />
+        </div>
+        <div>
+          <label for="email">E-mail *</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div>
+          <label for="data_nascimento">Data de Nascimento *</label>
+          <input id="data_nascimento" name="data_nascimento" type="datetime-local" required />
+          <small>Será convertido para ISO (UTC) no JSON.</small>
+        </div>
+        <div>
+          <label for="endereco">Endereço *</label>
+          <input id="endereco" name="endereco" type="text" required />
+        </div>
+        <div>
+          <label for="cidade">Cidade *</label>
+          <input id="cidade" name="cidade" type="text" required />
+        </div>
+        <div>
+          <label for="estado">Estado *</label>
+          <input id="estado" name="estado" type="text" maxlength="2" placeholder="SP, RJ..." required />
+        </div>
+        <div>
+          <label>Disponibilidade</label>
+          <div id="disponibilidade-group" class="disponibilidade-group">
+            <label><input type="radio" name="disponibilidade" id="disp_especificos" value="especificos"> Específicos</label>
+            <label><input type="radio" name="disponibilidade" id="disp_fins_semana" value="fins_semana"> Fins de semana</label>
+            <label><input type="radio" name="disponibilidade" id="disp_todos_dias" value="todos_dias"> Todos os dias</label>
+            <label><input type="radio" name="disponibilidade" id="disp_null" value=""> Nenhum</label>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Preferências de horário</label>
+        <div class="checkboxes">
+          <label class="check"><input id="prefere_manha" type="checkbox" /> Prefere manhã</label>
+          <label class="check"><input id="prefere_tarde" type="checkbox" /> Prefere tarde</label>
+          <label class="check"><input id="prefere_noite" type="checkbox" /> Prefere noite</label>
+          <label class="check"><input id="ultima_hora" type="checkbox" /> Aceita última hora</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Conta de Acesso</legend>
+      <div class="grid">
+        <div>
+          <label for="usuario">Usuário *</label>
+          <input id="usuario" name="usuario" type="text" required />
+        </div>
+        <div>
+          <label for="senha">Senha *</label>
+          <input id="senha" name="senha" type="password" required />
+        </div>
+        <div>
+          <label>Tipo de usuário *</label>
+          <div id="tipo_usuario-group" class="tipo-usuario-group">
+            <label><input type="radio" name="tipo_usuario" id="tipo_freelancer" value="freelancer" required> Freelancer</label>
+            <label><input type="radio" name="tipo_usuario" id="tipo_empresa" value="empresa"> Empresa</label>
+          </div>
+        
+        </div>
+        <div>
+          <label for="id_empresa">ID Empresa</label>
+          <input id="id_empresa" name="id_empresa" type="number" min="0" step="1" value="0" />
+        </div>
+        <div>
+          <label for="id_freelancer">ID Freelancer</label>
+          <input id="id_freelancer" name="id_freelancer" type="number" min="0" step="1" value="0" />
+        </div>
+        <div>
+          <label class="check"><input id="ativo" type="checkbox" checked /> Ativo</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" id="btnCadastrar">Cadastrar</button>
+      <button type="reset">Limpar</button>
+    </div>
+  </form>
+
+  <div class="outputs">
+    <div class="card">
+      <div class="row">
+        <strong>JSON 1 — Dados Pessoais</strong>
+        <button type="button" data-copy="#out1">Copiar</button>
+      </div>
+      <pre id="out1">{}</pre>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <strong>JSON 2 — Conta de Acesso</strong>
+        <button type="button" data-copy="#out2">Copiar</button>
+      </div>
+      <pre id="out2">{}</pre>
+    </div>
+  </div>
+
+  <script>
+    function toIntOrZero(val) {
+      const n = parseInt(val, 10);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function getISOFromDatetimeLocal(value) {
+      // value esperado: "YYYY-MM-DDTHH:mm"
+      if (!value) return "";
+      const d = new Date(value);
+      return d.toISOString(); // ISO (UTC)
+    }
+
+    function buildJsons() {
+      // JSON 1
+      // Captura o valor do radio selecionado
+      const disponibilidadeRadio = document.querySelector('input[name="disponibilidade"]:checked');
+      const disponibilidade = disponibilidadeRadio ? disponibilidadeRadio.value : "";
+      const json1 = {
+        nome: document.querySelector("#nome").value.trim(),
+        telefone: document.querySelector("#telefone").value.trim(),
+        email: document.querySelector("#email").value.trim(),
+        data_nascimento: getISOFromDatetimeLocal(document.querySelector("#data_nascimento").value),
+        endereco: document.querySelector("#endereco").value.trim(),
+        cidade: document.querySelector("#cidade").value.trim(),
+        estado: document.querySelector("#estado").value.trim(),
+        disponibilidade: disponibilidade,
+        prefere_manha: document.querySelector("#prefere_manha").checked,
+        prefere_tarde: document.querySelector("#prefere_tarde").checked,
+        prefere_noite: document.querySelector("#prefere_noite").checked,
+        ultima_hora: document.querySelector("#ultima_hora").checked
+      };
+
+      // JSON 2
+      const tipoUsuarioRadio = document.querySelector('input[name="tipo_usuario"]:checked');
+      const tipo_usuario = tipoUsuarioRadio ? tipoUsuarioRadio.value : "";
+      const json2 = {
+        usuario: document.querySelector("#usuario").value.trim(),
+        senha: document.querySelector("#senha").value, // se for enviar ao backend, use HTTPS e hash no servidor
+        tipo_usuario: tipo_usuario,
+        id_empresa: toIntOrZero(document.querySelector("#id_empresa").value),
+        id_freelancer: toIntOrZero(document.querySelector("#id_freelancer").value),
+        ativo: document.querySelector("#ativo").checked
+      };
+
+      // Render
+      document.querySelector("#out1").textContent = JSON.stringify(json1, null, 2);
+      document.querySelector("#out2").textContent = JSON.stringify(json2, null, 2);
+
+      // Também no console
+      console.clear();
+      console.log("JSON 1 — Dados Pessoais:", json1);
+      console.log("JSON 2 — Conta de Acesso:", json2);
+    }
+
+    // Botão cadastrar chama buildJsons
+    document.querySelector("#btnCadastrar").addEventListener("click", () => {
+      const form = document.querySelector("#formCadastro");
+      if (form.reportValidity()) {
+        buildJsons();
+      }
+    });
+
+    // Botões de copiar
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.querySelector(btn.getAttribute("data-copy"));
+        navigator.clipboard.writeText(target.textContent).then(() => {
+          btn.textContent = "Copiado!";
+          setTimeout(() => (btn.textContent = "Copiar"), 1200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
