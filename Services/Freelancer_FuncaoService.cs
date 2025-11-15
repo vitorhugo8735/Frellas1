@@ -10,6 +10,7 @@ namespace Frellas1.Services
         Task<CreateFreelancer_FuncaoRequest> CreateFreelancer_FuncaoAsync(CreateFreelancer_FuncaoRequest freelancer_Funcao);
         Task<ResponseFreelancer_FuncaoRequest?> GetFreelancer_FuncaoByIdAsync(int id);
         Task<IEnumerable<ResponseFreelancer_FuncaoRequest>> GetAllFreelancer_FuncaosAsync();
+        Task<IEnumerable<ResponseFreelancer_FuncaoRequest>> GetFreelancer_FuncaosByFreelancerIdAsync(int freelancerId);
         Task<bool> UpdateFreelancer_FuncaoAsync(int id, UpdateFreelancer_FuncaoRequest freelancer_Funcao);
         Task<bool> DeleteFreelancer_FuncaoAsync(int id);
     }
@@ -79,6 +80,25 @@ namespace Frellas1.Services
                 certificado = Funcao.certificado,
                 valor_base = Funcao.valor_base,
                 observacoes = Funcao.observacoes
+            });
+        }
+
+        //Metodo para buscar todas as funcoes de um freelancer por ID
+        public async Task<IEnumerable<ResponseFreelancer_FuncaoRequest>> GetFreelancer_FuncaosByFreelancerIdAsync(int freelancerId)
+        {
+            var funcoes = await _context.Freelancer_Funcao
+                .Where(ff => ff.id_freelancer == freelancerId)
+                .ToListAsync();
+
+            return funcoes.Select(funcao => new ResponseFreelancer_FuncaoRequest
+            {
+                id_freelancer_funcao = funcao.id_freelancer_funcao,
+                id_freelancer = funcao.id_freelancer,
+                id_funcao = funcao.id_funcao,
+                nivel_proficiencia = funcao.nivel_proficiencia,
+                certificado = funcao.certificado,
+                valor_base = funcao.valor_base,
+                observacoes = funcao.observacoes
             });
         }
 

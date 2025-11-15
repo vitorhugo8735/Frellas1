@@ -85,5 +85,12 @@ namespace Frellas1.Controllers
             }
             return NoContent();
         }
+
+        [HttpGet("evento/{id_evento}")]
+        public async Task<IActionResult> GetEvento_FuncaosByEventoIdAsync(int id_evento)
+        {
+            var evento_Funcaos = await _Evento_Funcao.GetEvento_FuncaosByEventoIdAsync(id_evento);
+            return Ok(evento_Funcaos);
+        }
     }
 }

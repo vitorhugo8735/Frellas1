@@ -170,3 +170,4 @@ C:\Programação\C#\Frellas1\Frellas1\obj\Debug\net8.0\refint\Frellas1.dll
 C:\Programação\C#\Frellas1\Frellas1\obj\Debug\net8.0\Frellas1.pdb
 C:\Programação\C#\Frellas1\Frellas1\obj\Debug\net8.0\Frellas1.genruntimeconfig.cache
 C:\Programação\C#\Frellas1\Frellas1\obj\Debug\net8.0\ref\Frellas1.dll
+C:\Programação\C#\Frellas1\Frellas1\obj\Debug\net8.0\Frellas1.sourcelink.json

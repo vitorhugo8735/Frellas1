@@ -71,6 +71,7 @@ namespace Frellas1.Controllers
             return NoContent();
         }
 
+        //Metodo para deletar Freelancer_Funcao por ID
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteFreelancer_Funcao(int id)
         {
@@ -81,6 +82,14 @@ namespace Frellas1.Controllers
             }
 
             return NoContent();
+        }
+
+        //Metodo para buscar Freelancer_Funcao por ID do Freelancer
+        [HttpGet("freelancer/{freelancerId}")]
+        public async Task<IActionResult> GetFreelancer_FuncaosByFreelancerId(int freelancerId)
+        {
+            var funcoes = await _freelancer_FuncaoService.GetFreelancer_FuncaosByFreelancerIdAsync(freelancerId);
+            return Ok(funcoes);
         }
     }
 }

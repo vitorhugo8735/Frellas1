@@ -10,6 +10,7 @@ namespace Frellas1.Services
         Task<Evento_Funcao> CreateEvento_FuncaoAsync(CreateEvento_FuncaoRequest request);
         Task<Evento_Funcao?> GetEvento_FuncaoByIdAsync(int id);
         Task<IEnumerable<Evento_Funcao>> GetAllEvento_FuncaosAsync();
+        Task<IEnumerable<Evento_Funcao>> GetEvento_FuncaosByEventoIdAsync(int id_evento);
         Task<bool> UpdateEvento_FuncaoAsync(int id, UpdateEvento_FuncaoRequest request);
         Task<bool> DeleteEvento_FuncaoByIdAsync(int id);
     }
@@ -38,6 +39,7 @@ namespace Frellas1.Services
             return evento_Funcao;
         }
 
+        //Metodo para buscar evento_funcao por ID
         public async Task<Evento_Funcao?> GetEvento_FuncaoByIdAsync(int id)
         {
             var evento_F = await _context.Evento_Funcao.FindAsync(id);
@@ -52,6 +54,14 @@ namespace Frellas1.Services
         public async Task<IEnumerable<Evento_Funcao>> GetAllEvento_FuncaosAsync()
         {
             return await _context.Evento_Funcao.ToListAsync();
+        }
+
+        //Metodo para buscar evento_funcao por ID do evento
+        public async Task<IEnumerable<Evento_Funcao>> GetEvento_FuncaosByEventoIdAsync(int id_evento)
+        {
+            return await _context.Evento_Funcao
+                .Where(ef => ef.id_evento == id_evento)
+                .ToListAsync();
         }
 
         //Metodo para atualizar evento_funcao por ID

@@ -75,5 +75,13 @@ namespace Frellas1.Controllers
             if (!result) return NotFound();
             return NoContent();
         }
+
+        //Metodo para buscar todas as Funcoes por Nome
+        [HttpGet("search")]
+        public async Task<IActionResult> GetAllByNameAsync([FromQuery] string name)
+        {
+            var result = await _funcaoServices.GetAllByNameAsync(name);
+            return Ok(result);
+        }
     }
 }

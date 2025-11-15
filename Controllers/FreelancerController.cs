@@ -15,6 +15,7 @@ namespace Frellas1.Controllers
             _freelancerService = freelancerService;
         }
 
+        //Metodo para criar freelancer
         [HttpPost]
         public async Task<IActionResult> CreateFreelancer([FromBody] CreateFreelancerRequest request)
         {
@@ -23,9 +24,10 @@ namespace Frellas1.Controllers
                 return BadRequest("Request is null.");
             }
 
-            if (!await _freelancerService.ValidateFreelancerDataAsync(request))
+            var validation = await _freelancerService.ValidateFreelancerDataAsync(request);
+            if (!validation.IsValid)
             {
-                return BadRequest("Dados inválidos.");
+                return BadRequest(validation.Errors);
             }
 
             try
@@ -39,6 +41,7 @@ namespace Frellas1.Controllers
             }
         }
 
+        //Metodo para buscar freelancer por id
         [HttpGet("{id}")]
         public async Task<IActionResult> GetFreelancer(int id)
         {
@@ -51,6 +54,7 @@ namespace Frellas1.Controllers
             return Ok(freelancer);
         }
 
+        //Metodo para buscar todos os freelancers
         [HttpGet]
         public async Task<IActionResult> GetAllFreelancers()
         {
@@ -58,6 +62,7 @@ namespace Frellas1.Controllers
             return Ok(freelancers);
         }
 
+        //Metodo para editar freelancer por id
         [HttpPatch("{id}")]
         public async Task<IActionResult> UpdateFreelancer(int id, [FromBody] UpdateFreelancerRequest request)
         {
@@ -82,6 +87,7 @@ namespace Frellas1.Controllers
             }
         }
 
+//Metodo para deletar freelancer por id
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteFreelancer(int id)
         {
@@ -94,10 +100,24 @@ namespace Frellas1.Controllers
             return NoContent();
         }
 
+        //Metodo para buscar freelancer por email
         [HttpGet("email/{email}")]
         public async Task<IActionResult> GetFreelancerByEmail(string email)
         {
             var freelancer = await _freelancerService.GetFreelancerByEmailAsync(email);
+            if (freelancer == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(freelancer);
+        }
+        
+        //Metodo para busca freelancer por id com retorno minimo
+        [HttpGet("minimal/{id}")]
+        public async Task<IActionResult> GetFreelancerMinimalById(int id)
+        {
+            var freelancer = await _freelancerService.GetFreelancerMinimalByIdAsync(id);
             if (freelancer == null)
             {
                 return NotFound();

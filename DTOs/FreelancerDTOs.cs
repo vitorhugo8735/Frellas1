@@ -94,4 +94,13 @@ namespace Frellas1.DTOs
         public DateOnly data_cadastro { get; set; }
         public DateOnly ultimo_acesso { get; set; }
     }
+
+    public class FreelancerMinimalResponse
+    {
+        public int id_freelancer { get; set; }
+        public string nome { get; set; } = string.Empty;
+        public string cidade { get; set; } = string.Empty;
+        public string estado { get; set; } = string.Empty;
+        public decimal? avaliacao_media { get; set; }
+    }
 }

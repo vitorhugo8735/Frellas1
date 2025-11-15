@@ -1,10 +1,12 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Frellas1.Models
 {
     public class Freelancer
     {
         [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int id_freelancer { get; set; }
         public string nome { get; set; } = string.Empty;
         public string telefone { get; set; } = string.Empty;

@@ -17,12 +17,12 @@ namespace Frellas1.Models
 
         public int id_freelancer { get; set; }
 
-        public string status { get; set; }
+        public string? status { get; set; }
 
         public decimal valor_pago { get; set; }
 
-        public DateTime checkin { get; set; }
+        public DateTime? checkin { get; set; }
 
-        public DateTime checkout { get; set; }
+        public DateTime? checkout { get; set; }
     }
 }

@@ -2,9 +2,12 @@ using Frellas1.Data;
 using Frellas1.Models;
 using Frellas1.DTOs;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 
 namespace Frellas1.Services
 {
+    public record FreelancerValidationResult(bool IsValid, string[] Errors);
+
     public interface IFreelancerService
     {
         Task<FreelancerResponse> CreateFreelancerAsync(CreateFreelancerRequest request);
@@ -13,7 +16,8 @@ namespace Frellas1.Services
         Task<bool> DeleteFreelancerAsync(int id);
         Task<IEnumerable<FreelancerResponse>> GetAllFreelancersAsync();
         Task<FreelancerResponse?> GetFreelancerByEmailAsync(string email);
-        Task<bool> ValidateFreelancerDataAsync(CreateFreelancerRequest request);
+        Task<FreelancerValidationResult> ValidateFreelancerDataAsync(CreateFreelancerRequest request);
+        Task<FreelancerMinimalResponse?> GetFreelancerMinimalByIdAsync(int id);
     }
 
     public class FreelancerService : IFreelancerService
@@ -24,6 +28,7 @@ namespace Frellas1.Services
         {
             _context = context;
         }
+        
         //Metodo para criar freelancer
         public async Task<FreelancerResponse> CreateFreelancerAsync(CreateFreelancerRequest request)
         {
@@ -68,6 +73,7 @@ namespace Frellas1.Services
 
             return MapToResponse(freelancer);
         }
+
         //Metodo para atualizar freelancer
         public async Task<FreelancerResponse?> UpdateFreelancerAsync(int id, UpdateFreelancerRequest request)
         {
@@ -123,6 +129,7 @@ namespace Frellas1.Services
             return MapToResponse(freelancer);
         }
 
+//Metodo para deletar freelancer por id
         public async Task<bool> DeleteFreelancerAsync(int id)
         {
             var freelancer = await _context.Freelancers.FindAsync(id);
@@ -136,12 +143,14 @@ namespace Frellas1.Services
             return true;
         }
 
+        //Metodo para listar todos os freelancers
         public async Task<IEnumerable<FreelancerResponse>> GetAllFreelancersAsync()
         {
             var freelancers = await _context.Freelancers.ToListAsync();
             return freelancers.Select(MapToResponse);
         }
 
+        //Metodo para buscar freelancer por email
         public async Task<FreelancerResponse?> GetFreelancerByEmailAsync(string email)
         {
             var freelancer = await _context.Freelancers
@@ -153,29 +162,33 @@ namespace Frellas1.Services
             return MapToResponse(freelancer);
         }
 
-        public Task<bool> ValidateFreelancerDataAsync(CreateFreelancerRequest request)
+        //Metodo para validar dados do freelancer
+        public Task<FreelancerValidationResult> ValidateFreelancerDataAsync(CreateFreelancerRequest request)
         {
-            // Validações de negócio
-            if (string.IsNullOrEmpty(request.nome) || request.nome.Length < 2)
-                return Task.FromResult(false);
+            var errors = new List<string>();
 
-            if (string.IsNullOrEmpty(request.email) || !IsValidEmail(request.email))
-                return Task.FromResult(false);
+            if (string.IsNullOrWhiteSpace(request.nome) || request.nome.Length < 2)
+                errors.Add("Nome deve conter pelo menos 2 caracteres.");
 
-            if (string.IsNullOrEmpty(request.telefone))
-                return Task.FromResult(false);
+            if (string.IsNullOrWhiteSpace(request.email) || !IsValidEmail(request.email))
+                errors.Add("Email inválido.");
+
+            if (string.IsNullOrWhiteSpace(request.telefone))
+                errors.Add("Telefone é obrigatório.");
 
             if (request.data_nascimento > DateTime.Now.AddYears(-16))
-                return Task.FromResult(false); // Menor de 16 anos
+                errors.Add("Freelancer deve ter pelo menos 16 anos.");
 
-            return Task.FromResult(true);
+            return Task.FromResult(new FreelancerValidationResult(errors.Count == 0, errors.ToArray()));
         }
 
+        //Metodo para verificar se email ja existe
         private async Task<bool> EmailAlreadyExistsAsync(string email)
         {
             return await _context.Freelancers.AnyAsync(f => f.email == email);
         }
 
+        //Metodo para validar email
         private static bool IsValidEmail(string email)
         {
             try
@@ -189,6 +202,7 @@ namespace Frellas1.Services
             }
         }
 
+        //Mapeamento de Freelancer para FreelancerResponse
         private static FreelancerResponse MapToResponse(Freelancer freelancer)
         {
             return new FreelancerResponse
@@ -208,6 +222,24 @@ namespace Frellas1.Services
                 ultima_hora = freelancer.ultima_hora,
                 avaliacao_media = freelancer.avaliacao_media,
                 data_cadastro = freelancer.data_cadastro
+            };
+        }
+
+        //Novo metodo para obter dados minimais do freelancer
+        public async Task<FreelancerMinimalResponse?> GetFreelancerMinimalByIdAsync(int id)
+        {
+            var freelancer = await _context.Freelancers.FindAsync(id);
+
+            if (freelancer == null)
+                return null;
+
+            return new FreelancerMinimalResponse
+            {
+                id_freelancer = freelancer.id_freelancer,
+                nome = freelancer.nome,
+                cidade = freelancer.cidade,
+                estado = freelancer.estado,
+                avaliacao_media = freelancer.avaliacao_media
             };
         }
     }

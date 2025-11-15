@@ -60,6 +60,7 @@ namespace Frellas1.Controllers
         {
             if (request == null || string.IsNullOrEmpty(request.Usuario) || string.IsNullOrEmpty(request.Senha))
             {
+                Console.WriteLine("Invalid login request.(NULL)");
                 return BadRequest("Invalid login request.");
             }
 
@@ -70,7 +71,7 @@ namespace Frellas1.Controllers
                 return Unauthorized("Invalid username or password.");
             }
 
-            return Ok(user);
+            return Ok(new { user, tipo_usuario = user.tipo_usuario });
         }
 
         [HttpDelete("{id}")]

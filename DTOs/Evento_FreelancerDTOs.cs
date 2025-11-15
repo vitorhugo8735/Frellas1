@@ -45,4 +45,11 @@ namespace Frellas1.DTOs
         public DateTime checkin { get; set; }
         public DateTime checkout { get; set; }
     }
+
+    public class Evento_FreelancerVerificaCandidaturaoResponse
+    {
+        public int id_evento { get; set; }
+        public int id_freelancer { get; set; }
+        public bool possui_candidatura { get; set; }
+    }
 }

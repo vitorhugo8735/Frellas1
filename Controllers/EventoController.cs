@@ -87,6 +87,23 @@ namespace Frellas1.Controllers
 
             return NoContent();
         }
+
+        //Metodo para buscar evento por ID da empresa
+        [HttpGet("empresa/{id}")]
+        public async Task<IActionResult> GetEventosByEmpresaId(int id)
+        {
+            var eventos = await _eventoService.GetEventosByEmpresaIdAsync(id);
+            return Ok(eventos);
+        }
+
+        //Metodo para buscar eventos simples por ID da empresa com retorno simples
+        [HttpGet("empresa/simples/{id}")]
+        public async Task<IActionResult> GetAllEventoByEmpresaIdAsync(int id)
+        {
+            var eventos = await _eventoService.GetAllEventoByEmpresaIdAsync(id);
+            return Ok(eventos);
+        }
+
     }
 
 }

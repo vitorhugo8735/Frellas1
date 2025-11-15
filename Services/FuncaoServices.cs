@@ -10,6 +10,7 @@ namespace Frellas1.Services
         Task<ReponseFuncaoRequest> CreateAsync(CreateFuncaoRequest request);
         Task<ReponseFuncaoRequest> GetByIdAsync(int id);
         Task<List<ReponseFuncaoRequest>> GetAllAsync();
+        Task<List<ReponseFuncaoRequest>> GetAllByNameAsync(string name);
         Task<bool> UpdateAsync(int id, UpdateFuncaoRequest request);
         Task<bool> DeleteAsync(int id);
     }
@@ -106,6 +107,22 @@ namespace Frellas1.Services
             await _context.SaveChangesAsync();
 
             return true;
+        }
+
+        //Metodo para buscar todas as Funcoes por Nome
+        public async Task<List<ReponseFuncaoRequest>> GetAllByNameAsync(string name)
+        {
+            var funcoes = await _context.Funcao
+                .Where(f => f.nome.Contains(name))
+                .ToListAsync();
+
+            return funcoes.Select(funcao => new ReponseFuncaoRequest
+            {
+                id_funcao = funcao.id_funcao,
+                nome = funcao.nome,
+                descricao = funcao.descricao,
+                ativa = funcao.ativa
+            }).ToList();
         }
     }
 }
